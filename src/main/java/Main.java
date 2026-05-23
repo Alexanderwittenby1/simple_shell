@@ -20,7 +20,7 @@ public class Main {
         builtins.add("type");
         builtins.add("pwd");
         builtins.add("cd");
-
+        System.out.println("test");
 
         while (isRunning){
             System.out.print("$ ");
