@@ -78,10 +78,4 @@ public class Main {
         }
         return null;
     }
-
-    private static void executeProgram(List<String> arg) throws Exception{
-
-    }
-
-
 }
