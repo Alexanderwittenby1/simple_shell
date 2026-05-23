@@ -11,6 +11,8 @@ public class Main {
     public static void main(String[] args) throws Exception {
 
         String currentDir = System.getProperty("user.dir");
+        String homeDir = System.getProperty("user.home");
+        System.out.println(homeDir);
         boolean isRunning = true;
         Scanner scanner = new Scanner(System.in);
         HashSet<String> builtins = new HashSet<>();
@@ -44,13 +46,16 @@ public class Main {
 
             } else if (input.equals("pwd")) {
                 System.out.println(currentDir);
+            } else if (input.equals("cd") || input.equals("cd ~")) {
+                currentDir = homeDir;
             } else if (input.startsWith("cd ")) {
                 String dir = input.substring(3);
+                if (dir.startsWith("~")) {
+
+                    dir = homeDir + dir.substring(1);
+                }
 
                 Path target = Path.of(currentDir).resolve(dir).normalize();
-                // System.out.println("The target is: " + target);
-                // System.out.println("The path of currentDir is: " + currentDir);
-                // System.out.println("After resolving: " + Path.of(currentDir).resolve(dir).normalize());
                 if (Files.isDirectory(target)) {
                     currentDir = target.toString();
                 } else {
