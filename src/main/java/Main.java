@@ -11,7 +11,7 @@ public class Main {
     public static void main(String[] args) throws Exception {
 
         String currentDir = System.getProperty("user.dir");
-        String homeDir = System.getProperty("user.home");
+        String homeDir = System.getenv("HOME");
         boolean isRunning = true;
         Scanner scanner = new Scanner(System.in);
         HashSet<String> builtins = new HashSet<>();
