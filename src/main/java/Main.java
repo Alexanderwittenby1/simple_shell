@@ -9,8 +9,14 @@ public class Main {
         while (isRunning){
             System.out.print("$ ");
             String input = scanner.nextLine();
-            System.out.println(input + ": command not found"  );
+            if(input.equals("exit")){
+                isRunning = false;
+            }else {
+                System.out.println(input + ": command not found");
+            }
+
         }
+
 
 
     }
