@@ -29,7 +29,8 @@ public class Main {
             if (input.equals("exit")) {
                 isRunning = false;
             } else if (input.startsWith("echo ")) {
-                System.out.println(input.substring(5));
+                String[] echoArgs = parseArguments(input.substring(5));
+                System.out.println(String.join(" ", echoArgs));
             } else if (input.startsWith("type ")) {
                 String command = input.substring(5);
                 if (builtins.contains(command)) {
@@ -62,7 +63,7 @@ public class Main {
                 }
 
             } else {
-                String[] parts = input.split(" ");
+                String[] parts = parseArguments(input);
                 Path exe = findInPath(parts[0]);
 
                 if (exe != null){
@@ -99,5 +100,32 @@ public class Main {
             }
         }
         return null;
+    }
+
+    private static String[] parseArguments(String input){
+        List<String> args = new ArrayList<>();
+        StringBuilder current = new StringBuilder();
+        boolean inSingleQuote = false;
+
+        for (int i = 0; i < input.length(); i++) {
+            char c = input.charAt(i);
+
+            if (c == '\'') {
+                inSingleQuote = !inSingleQuote;
+            } else if (c == ' ' && !inSingleQuote) {
+                if (current.length() > 0) {
+                    args.add(current.toString());
+                    current = new StringBuilder();
+                }
+            } else {
+                current.append(c);
+            }
+        }
+
+        if (current.length() > 0) {
+            args.add(current.toString());
+        }
+
+        return args.toArray(new String[0]);
     }
 }
