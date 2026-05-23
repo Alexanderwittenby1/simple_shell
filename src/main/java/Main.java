@@ -10,6 +10,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws Exception {
 
+        String currentDir = System.getProperty("user.dir");
         boolean isRunning = true;
         Scanner scanner = new Scanner(System.in);
         HashSet<String> builtins = new HashSet<>();
@@ -17,6 +18,7 @@ public class Main {
         builtins.add("exit");
         builtins.add("type");
         builtins.add("pwd");
+        builtins.add("cd");
 
 
         while (isRunning){
@@ -41,15 +43,23 @@ public class Main {
                 }
 
             } else if (input.equals("pwd")) {
-                String absPath = System.getProperty("user.dir");
-                System.out.println(absPath);
+                System.out.println(currentDir);
+            } else if (input.startsWith("cd ")) {
+                String dir = input.substring(3);
+
+                if(Files.isDirectory(Path.of(dir))){
+                    currentDir = Path.of(dir).toAbsolutePath().normalize().toString();
+                } else {
+                    System.out.println("cd: " + dir + ": No such file or directory");
+                }
+
             } else {
                 String[] parts = input.split(" ");
                 Path exe = findInPath(parts[0]);
 
                 if (exe != null){
                     List<String> myArgs = new ArrayList<>();
-                    myArgs.add(parts[0]);
+                    myArgs.add(exe.toString());
                     for (int i = 1; i < parts.length; i++){
                         myArgs.add(parts[i]);
                     }
