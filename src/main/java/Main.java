@@ -16,6 +16,7 @@ public class Main {
         builtins.add("echo");
         builtins.add("exit");
         builtins.add("type");
+        builtins.add("pwd");
 
 
         while (isRunning){
@@ -39,6 +40,9 @@ public class Main {
                     }
                 }
 
+            } else if (input.equals("pwd")) {
+                String absPath = System.getProperty("user.dir");
+                System.out.println(absPath);
             } else {
                 String[] parts = input.split(" ");
                 Path exe = findInPath(parts[0]);
