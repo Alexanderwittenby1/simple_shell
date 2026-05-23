@@ -45,7 +45,7 @@ public class Main {
 
                 if (exe != null){
                     List<String> myArgs = new ArrayList<>();
-                    myArgs.add(exe.toString());
+                    myArgs.add(parts[0]);
                     for (int i = 1; i < parts.length; i++){
                         myArgs.add(parts[i]);
                     }
