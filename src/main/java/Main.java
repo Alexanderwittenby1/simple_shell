@@ -40,26 +40,26 @@ public class Main {
                 }
 
             } else {
-                String[] parts = input.split(" ", 2);
+                String[] parts = input.split(" ");
                 Path exe = findInPath(parts[0]);
 
                 if (exe != null){
                     List<String> myArgs = new ArrayList<>();
                     myArgs.add(exe.toString());
-                    if (parts.length > 1){
-                        myArgs.add(parts[1]);
-                        try{
-                            ProcessBuilder pb = new ProcessBuilder(myArgs);
-                            pb.inheritIO();
-                            Process process = pb.start();
-                            process.waitFor();
-
-                        } catch (IOException | InterruptedException e){
-                            System.out.println(e.getMessage());
-                        }
-                    } else {
-                        System.out.println(input + ": command not found");
+                    for (int i = 1; i < parts.length; i++){
+                        myArgs.add(parts[i]);
                     }
+                    try {
+                        ProcessBuilder pb = new ProcessBuilder(myArgs);
+                        pb.inheritIO();
+                        Process process = pb.start();
+                        process.waitFor();
+                    } catch (IOException | InterruptedException e) {
+                        System.out.println(e.getMessage());
+                    }
+
+                } else {
+                    System.out.println(parts[0] + ": command not found");
                 }
             }
         }
