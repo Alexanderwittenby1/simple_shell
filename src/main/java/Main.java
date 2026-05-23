@@ -112,9 +112,9 @@ public class Main {
             char c = input.charAt(i);
 
 
-            if (c == '\'') {
+            if (c == '\'' && !inDoubleQuote) {
                 inSingleQuote = !inSingleQuote;
-            } else if (c == '"') {
+            } else if (c == '"' && !inSingleQuote) {
                 inDoubleQuote = !inDoubleQuote;
             } else if (c == ' ' && !inSingleQuote && !inDoubleQuote) {
                 if (current.length() > 0) {
