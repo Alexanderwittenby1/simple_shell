@@ -12,7 +12,6 @@ public class Main {
 
         String currentDir = System.getProperty("user.dir");
         String homeDir = System.getProperty("user.home");
-        System.out.println(homeDir);
         boolean isRunning = true;
         Scanner scanner = new Scanner(System.in);
         HashSet<String> builtins = new HashSet<>();
