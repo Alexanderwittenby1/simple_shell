@@ -47,8 +47,12 @@ public class Main {
             } else if (input.startsWith("cd ")) {
                 String dir = input.substring(3);
 
-                if(Files.isDirectory(Path.of(dir))){
-                    currentDir = Path.of(dir).toAbsolutePath().normalize().toString();
+                Path target = Path.of(currentDir).resolve(dir).normalize();
+                // System.out.println("The target is: " + target);
+                // System.out.println("The path of currentDir is: " + currentDir);
+                // System.out.println("After resolving: " + Path.of(currentDir).resolve(dir).normalize());
+                if (Files.isDirectory(target)) {
+                    currentDir = target.toString();
                 } else {
                     System.out.println("cd: " + dir + ": No such file or directory");
                 }
